@@ -62,6 +62,25 @@
             margin: 0 auto 10px auto;
         }
 
+         /* =====================================================
+           LUCES NAVIDAD
+        ===================================================== */
+
+        .christmas-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .christmas-lights img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
 
         /* =====================================================
            ENCABEZADO
@@ -79,7 +98,7 @@
             margin-top: 10px;
             letter-spacing: 0.20px;
 
-            background: #0354eacc;
+            background: #ff0000cc;
             padding: 10px 18px;
             border-radius: 12px;
         }
@@ -97,7 +116,7 @@
             align-items: center;
 
             background: white;
-            border: 3px solid #0354eacc;
+            border: 3px solid #ff0000cc;
             border-radius: 10px;
 
             padding: 0 15px;
@@ -148,9 +167,9 @@
         }
 
         .category-btn.active {
-            background: #ff5e00;
+            background: #5f0000;
             color: white;
-            border-color: #ff5e00;
+            border-color: #ab0000;
         }
 
 
@@ -185,7 +204,7 @@
         .card {
             background: white;
             border-radius: 12px;
-            border: 3px solid #0354eacc;
+            border: 5px solid #ff0000cc;
             padding: 16px;
 
             box-shadow:
@@ -235,7 +254,7 @@
         }
 
         .card button {
-            background: #25d366;
+            background: #16dc00;
             color: white;
 
             border: none;
@@ -254,7 +273,7 @@
         }
 
         .card button:hover {
-            background: #1ebd56;
+            background: #21bd1e;
             transform: scale(1.05);
 
         }
@@ -371,7 +390,7 @@
 
             padding: 20px;
 
-            border: 3px solid #0354eacc;
+            border: 5px solid #ff0000cc;
 
             box-shadow:
                 0 4px 6px rgba(0,0,0,0.05);
@@ -497,7 +516,7 @@
 
             padding: 10px;
 
-            border: 3px solid #0354eacc;
+            border: 3px solid #ff0000cc;
 
             border-radius: 6px;
 
@@ -512,7 +531,7 @@
         .btn-send {
             width: 100%;
 
-            background: #128c55;
+            background: #05b44b;
 
             margin-top: 20px;
 
@@ -534,7 +553,7 @@
         }
 
        .btn-send:hover {
-            background: #128c55;
+            background: #107603;
             transform: scale(1.03);
         }
 
@@ -1020,7 +1039,7 @@
         height: 50px;
         padding: 0 15px;
 
-        border: 3px solid #0354eacc;
+        border: 3px solid #ff0000cc;
         border-radius: 10px;
 
         background: white;
@@ -1159,7 +1178,7 @@
     /* Categoría seleccionada */
 
     .categories .category-btn.active {
-        background: #ff5e00;
+        background: #ff0000;
 
         color: white;
     }
@@ -1241,6 +1260,10 @@
 
 <body>
 
+    <div class="christmas-lights">
+    <img src="luces.png">
+</div>
+
     <img
         src="fondo2.png"
         class="background-image"
@@ -1249,7 +1272,7 @@
     
 <button 
         class="menu-categories" onclick="toggleCategories()">
-        <i class="fa-solid fa-bars"></i>
+        <i class="fa-solid fa-gift"></i>
 
         <span>CATÁLOGO</span>
 </button>
@@ -1267,7 +1290,7 @@
         type="button"
     >
 
-        <i class="fa-solid fa-cart-shopping"></i>
+        <i class="fa-solid fa-sleigh"></i>
 
         <span id="cart-count">
             0
@@ -1283,7 +1306,7 @@
     <header>
 
         <img
-            src="logo.webp"
+            src="navidad.webp"
             alt=""
             class="logo"
         >
@@ -1349,14 +1372,14 @@
         <div class="cart-section">
 
             <h2>
-                Tu Pedido
+                Tu pedido
             </h2>
 
 
             <div id="cart-items">
 
                 <p style="color:#888; margin-top:10px;">
-                    El carrito está vacío.
+                    Tu trineo está vacío.
                 </p>
 
             </div>
@@ -1518,7 +1541,7 @@
         <div id="mobile-cart-items">
 
             <p style="color:#888; margin-top:10px;">
-                El carrito está vacío.
+                Tu trineo está vacío.
             </p>
 
         </div>
@@ -5472,7 +5495,7 @@ function previousImage() {
 
             container.innerHTML = `
                 <p style="color:#888; margin-top:10px;">
-                    El carrito está vacío.
+                    Tu trineo está vacío.
                 </p>
             `;
 
@@ -5557,7 +5580,7 @@ function previousImage() {
 
             container.innerHTML = `
                 <p style="color:#888; margin-top:10px;">
-                    El carrito está vacío.
+                    Tu trineo está vacío.
                 </p>
             `;
 
