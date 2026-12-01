@@ -28,24 +28,26 @@
             padding: 0;
         }
 
-      body {
-    min-height: 100vh;
-    margin: 0;
-    padding: 20px;
+        body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
 
-    background: linear-gradient(
-        to bottom,
-        #1196ee 0%,
-        #64c7f5 50%,
-        #bfe5ff 100%
-    );
+        background: linear-gradient(
+            to bottom,
+            #1196ee 0%,
+            #64c7f5 50%,
+            #bfe5ff 100%
+        );
 
-    background-attachment: fixed;
+        background-attachment: fixed;
 
-    color: #000000;
-}
+        color: #000000;
+        }
 
         .container {
+            position: relative;
+            z-index: 20;
             max-width: 1000px;
             margin: 0 auto;
         }
@@ -284,6 +286,8 @@
         ===================================================== */
 
         .footer {
+            position: relative;
+            z-index: 10;
             margin-top: 50px;
             padding: 40px 20px 25px 20px;
 
@@ -338,25 +342,6 @@
         .footer-credit p {
             margin: 6px 0;
         }
-
-        .background-image {
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .footer {
-            position: relative;
-            z-index: 1;
-        }
-
-        .menu-categories {
-            z-index: 5000 !important;
-        }
-
-        .categories {
-            z-index: 4999 !important;
-        }
-
 
         /* CELULAR */
 
@@ -1033,6 +1018,7 @@
 
     .menu-categories {
         position: fixed;
+        z-index: 5000 !important;
 
         top: 20px;
         left: 20px;
@@ -1076,6 +1062,7 @@
 
     .categories {
         display: none;
+        z-index: 5000 !important;
 
         position: fixed;
 
@@ -1207,38 +1194,7 @@
         z-index: 0;
     }
 
-    /* CONTENIDO POR ENCIMA DE LA IMAGEN */
-
-    .container {
-        position: relative;
-        z-index: 20;
-    }
-
-    .menu-categories,
-    .mobile-cart-button,
-    #back-to-top {
-        z-index: 5000;
-    }
-
-        /* =====================================================
-        MENU CATALOGO POR ENCIMA DEL FOOTER
-        ===================================================== */
-
-        .container {
-            position: relative;
-            z-index: 20;
-        }
-
-        .footer {
-            position: relative;
-            z-index: 10;
-        }
-
-        .menu-categories,
-        .categories {
-            z-index: 5000 !important;
-        }
-
+    /* El contenido principal queda por encima del fondo. */
 
         .original-price {
             color: #dc2626;
@@ -1256,57 +1212,220 @@
         /* =====================================================
         INICIO SESION
         ===================================================== */ 
+        
+        /* =====================================================
+        VENTANA DE INICIO DE SESIÓN
+        ===================================================== */
+
         .auth-modal {
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,.75);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
-        padding: 20px;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
         }
+
+        /* CUADRO PRINCIPAL */
 
         .auth-content {
-        background: #fff;
-        color: #222;
-        padding: 30px;
-        border-radius: 16px;
-        width: 100%;
-        max-width: 400px;
-        position: relative;
-        text-align: center;
+            background: #ffffff;
+            color: #000000;
+            padding: 35px 30px;
+            border: 3px solid #e00000;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.35);
         }
+
+        /* TÍTULOS */
+
+        .auth-content h2 {
+            color: #d60000;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        /* TEXTOS */
+
+        .auth-content p {
+            font-size: 14px;
+            color: #2f2f2f;
+            margin: 12px 0;
+        }
+
+        /* CAMPOS DE TEXTO */
 
         .auth-content input {
-        display: block;
-        width: 100%;
-        box-sizing: border-box;
-        padding: 12px;
-        margin: 12px 0;
-        border: 1px solid #ccc;
-        border-radius: 8px;
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin: 14px 0;
+            border: 1px solid #ccc;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s, box-shadow 0.2s;
         }
+
+        .auth-content input:focus {
+            border-color: #e00000;
+            box-shadow: 0 0 5px rgba(224,0,0,0.25);
+        }
+
+        /* BOTONES PRINCIPALES */
 
         .auth-content button:not(.auth-close) {
-        width: 100%;
-        padding: 12px;
-        border: none;
-        border-radius: 8px;
-        background: #2563eb;
-        color: white;
-        cursor: pointer;
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #d60000;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
         }
 
-        .auth-close {
-        position: absolute;
-        right: 12px;
-        top: 8px;
-        border: none;
-        background: transparent;
-        font-size: 26px;
-        cursor: pointer;
+        .auth-content button:not(.auth-close):hover {
+            background: #a80000;
+            transform: scale(1.02);
         }
+
+        /* ENLACES */
+
+        .auth-content a {
+            color: #d60000;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .auth-content a:hover {
+            text-decoration: underline;
+        }
+
+        /* BOTÓN PARA CERRAR */
+
+        .auth-close {
+            position: absolute;
+            right: 12px;
+            top: 8px;
+            border: none;
+            background: transparent;
+            color: #555;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .auth-close:hover {
+            color: #d60000;
+        }
+
+        /* ADAPTACIÓN PARA CELULARES */
+
+        @media (max-width: 480px) {
+            .auth-content {
+                padding: 30px 20px;
+                max-width: 100%;
+            }
+
+            .auth-content h2 {
+                font-size: 23px;
+            }
+        }
+
+        /* =====================================================
+        MI CUENTA
+        ===================================================== */
+        .account-button {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+
+        background: rgb(255, 255, 255) !important;
+        color: rgb(0, 0, 0);
+        opacity: 1;
+
+        border: 3px solid #ff0000;
+        border-radius: 10px;
+
+        padding: 14px 22px;
+        font-size: 17px;
+        font-weight: bold;
+
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+
+        z-index: 1000;
+        transition: transform 0.2s ease, background 0.2s ease;
+        transform-origin: center;
+    }
+
+    .account-button:hover {
+        background: rgba(255, 255, 255)!important;
+        opacity: 1;
+        transform: scale(1.08);
+    }
+
+    /* =====================================================
+        CERRAR SESION
+        ===================================================== */
+    .account-menu {
+        display: none;
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        width: 210px;
+        padding: 15px;
+        background: white;
+        color: black;
+        border: 3px solid #ff0000;
+        border-radius: 10px;
+        z-index: 1001;
+        box-shadow: 0 4px 10px rgba(0,0,0,.2);
+    }
+
+    .account-menu p {
+        font-size: 14px;
+        font-weight: bold;
+        overflow-wrap: anywhere;
+    }
+
+    .account-menu button {
+        width: 100%;
+        padding: 10px;
+        background: white;
+        font-weight: bold;
+        color: black;
+        border: 2px solid #ff0000;
+        border-radius: 7px;
+        cursor: pointer;
+    }
+
+
+    /* Evita que MI CUENTA se superponga con el carrito en celulares. */
+    @media (max-width: 700px) {
+        .account-button {
+            top: 85px;
+            right: 20px;
+            padding: 10px 14px;
+            font-size: 14px;
+        }
+
+        .account-menu {
+            top: 140px;
+            right: 20px;
+        }
+    }
 
 
 
@@ -1333,6 +1452,16 @@
 
         <span>CATÁLOGO</span>
 </button>
+
+<button class="account-button" onclick="toggleAccount()">
+    <i class="fas fa-user"></i>
+    MI CUENTA
+</button>
+
+<div id="accountMenu" class="account-menu">
+    <p id="accountEmail"></p>
+    <button onclick="logoutAccount()">CERRAR SESIÓN</button>
+</div>
 
 <div class="container">
 
@@ -1644,41 +1773,84 @@
 </div>
 
 
-    <!-- MODAL DE AUTENTICACIÓN -->
-    <div id="authModal" class="auth-modal" style="display:none;">
+    
+<!-- MODAL DE AUTENTICACIÓN -->
+<div id="authModal" class="auth-modal" style="display:none;">
     <div class="auth-content">
         <button class="auth-close" onclick="closeAuthModal()">×</button>
 
+        <!-- INICIAR SESIÓN -->
         <div id="loginForm">
-        <h2>Iniciar sesión</h2>
-        <p>Ingresá a tu cuenta de Qcosa3D</p>
+            <h2>Iniciar sesión</h2>
+            <p>Ingresá a tu cuenta de Qcosa3D</p>
 
-        <input type="email" id="login-email" placeholder="Correo electrónico">
-        <input type="password" id="login-password" placeholder="Contraseña">
+            <input type="email" id="login-email" placeholder="Correo electrónico">
+            <input type="password" id="login-password" placeholder="Contraseña">
 
-        <button onclick="loginUser()">Ingresar</button>
+            <p>
+                <a href="#" onclick="showRecovery(); return false;">
+                    ¿Olvidaste tu contraseña?
+                </a>
+            </p>
 
-        <p>¿No tenés cuenta?
-            <a href="#" onclick="showRegister(); return false;">Registrate</a>
-        </p>
+            <button onclick="loginUser()">Ingresar</button>
+
+            <p>¿No tenés cuenta?
+                <a href="#" onclick="showRegister(); return false;">Registrate</a>
+            </p>
         </div>
 
+        <!-- REGISTRARSE -->
         <div id="registerForm" style="display:none;">
-        <h2>Crear cuenta</h2>
-        <p>Registrate en Qcosa3D</p>
+            <h2>Crear cuenta</h2>
+            <p>Registrate en Qcosa3D</p>
 
-        <input type="text" id="register-name" placeholder="Nombre">
-        <input type="email" id="register-email" placeholder="Correo electrónico">
-        <input type="password" id="register-password" placeholder="Contraseña">
+            <input type="text" id="register-name" placeholder="Nombre">
+            <input type="email" id="register-email" placeholder="Correo electrónico">
+            <input type="password" id="register-password" placeholder="Contraseña">
 
-        <button onclick="registerUser()">Crear cuenta</button>
+            <button onclick="registerUser()">Crear cuenta</button>
 
-        <p>¿Ya tenés cuenta?
-            <a href="#" onclick="showLogin(); return false;">Iniciar sesión</a>
-        </p>
+            <p>¿Ya tenés cuenta?
+                <a href="#" onclick="showLogin(); return false;">Iniciar sesión</a>
+            </p>
         </div>
+
+        <!-- RECUPERAR CONTRASEÑA -->
+        <div id="recoveryForm" style="display:none;">
+            <h2>Recuperar contraseña</h2>
+            <p>Ingresá tu correo y te enviaremos un enlace para restablecerla.</p>
+
+            <input type="email" id="recovery-email" placeholder="Correo electrónico">
+
+            <button onclick="sendRecoveryEmail()">
+                Enviar enlace
+            </button>
+
+            <p>
+                <a href="#" onclick="showLogin(); return false;">
+                    Volver a iniciar sesión
+                </a>
+            </p>
+        </div>
+
+        <!-- ESTABLECER NUEVA CONTRASEÑA -->
+        <div id="updatePasswordForm" style="display:none;">
+            <h2>Nueva contraseña</h2>
+            <p>Ingresá tu nueva contraseña para tu cuenta de Qcosa3D.</p>
+
+            <input type="password" id="new-password" placeholder="Nueva contraseña">
+
+            <input type="password" id="confirm-password" placeholder="Repetir contraseña">
+
+            <button onclick="updatePassword()">
+                Guardar nueva contraseña
+            </button>
+        </div>
+
     </div>
-    </div>
+</div>
+
 
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1687,7 +1859,7 @@
         const SUPABASE_URL = "https://jhdsnioffndlirblzvux.supabase.co";
         const SUPABASE_KEY = "sb_publishable_ZY77Eb7GJBAIg7pLFOmtLw_XEJWPlPd";
 
-        const supabaseClient = window.supabase.createClient(
+    const supabaseClient = window.supabase.createClient(
             SUPABASE_URL,
             SUPABASE_KEY
         );
@@ -1696,6 +1868,8 @@
         </script>
 
 <script>
+
+
 
     /* =====================================================
        WHATSAPP
@@ -1963,7 +2137,7 @@
         },
 
         {
-            id: 27,
+            id: 366,
             name: "JAX LLAVERO",
             price: 5000,
             img: "digitalcircus/jaxmini.png",
@@ -1972,7 +2146,7 @@
         },
 
         {
-            id: 28,
+            id: 367,
             name: "KINGER LLAVERO",
             price: 5000,
             img: "digitalcircus/kinger.png",
@@ -3094,7 +3268,7 @@
         },
 
         {
-            id: 151,
+            id: 368,
             name: "ASTRO DESTRUCTOR",
             price: 7000,
             img: "skibidi/destructor.jpg",
@@ -5120,7 +5294,7 @@
                         ? "active"
                         : ""
                 }"
-                onclick="selectCategory('${category}')"
+                onclick="selectCategory(${JSON.stringify(category).replace(/&/g, "&amp;").replace(/"/g, "&quot;")})"
                 type="button"
             >
                 ${category}
@@ -5847,101 +6021,265 @@ function previousImage() {
 
     }
 
-    /* =====================================================
-       SUPABASE
-    ===================================================== */
+/* =====================================================
+   SUPABASE Y MI CUENTA
+===================================================== */
 
-        let currentUser = null;
+let currentUser = null;
 
-        function openAuthModal() {
-        document.getElementById("authModal").style.display = "flex";
+// Actualiza el usuario y cierra el menú cuando cambia la sesión.
+function updateCurrentUser(user) {
+    currentUser = user;
+
+    const accountMenu = document.getElementById("accountMenu");
+    const accountEmail = document.getElementById("accountEmail");
+
+    if (accountMenu) accountMenu.style.display = "none";
+    if (accountEmail) accountEmail.textContent = user?.email || "";
+}
+
+// Abrir y cerrar el formulario de autenticación.
+function openAuthModal() {
+    document.getElementById("authModal").style.display = "flex";
+}
+
+function closeAuthModal() {
+    document.getElementById("authModal").style.display = "none";
+}
+
+
+function hideAuthForms() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("registerForm").style.display = "none";
+    document.getElementById("recoveryForm").style.display = "none";
+    document.getElementById("updatePasswordForm").style.display = "none";
+}
+
+function showRegister() {
+    hideAuthForms();
+    document.getElementById("registerForm").style.display = "block";
+}
+
+function showLogin() {
+    hideAuthForms();
+    document.getElementById("loginForm").style.display = "block";
+}
+
+function showRecovery() {
+    hideAuthForms();
+
+    document.getElementById("recoveryForm").style.display = "block";
+
+    // Completar automáticamente el correo si ya lo escribió
+    const loginEmail = document.getElementById("login-email").value.trim();
+
+    document.getElementById("recovery-email").value = loginEmail;
+}
+
+
+/* =====================================================
+   ENVIAR CORREO PARA RECUPERAR CONTRASEÑA
+===================================================== */
+
+async function sendRecoveryEmail() {
+
+    const email = document.getElementById("recovery-email").value.trim();
+
+    if (!email) {
+        alert("Ingresá tu correo electrónico.");
+        return;
+    }
+
+    const redirectTo =
+        window.location.origin + window.location.pathname;
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(
+        email,
+        {
+            redirectTo: redirectTo
         }
+    );
 
-        function closeAuthModal() {
-        document.getElementById("authModal").style.display = "none";
-        }
+    if (error) {
+        alert("No se pudo enviar el correo: " + error.message);
+        return;
+    }
 
-        function showRegister() {
-        document.getElementById("loginForm").style.display = "none";
-        document.getElementById("registerForm").style.display = "block";
-        }
+    alert(
+        "Si el correo corresponde a una cuenta registrada, recibirás un enlace para recuperar tu contraseña. Revisá también el spam."
+    );
+}
 
-        function showLogin() {
-        document.getElementById("registerForm").style.display = "none";
-        document.getElementById("loginForm").style.display = "block";
-        }
 
-        async function registerUser() {
-        const name = document.getElementById("register-name").value.trim();
-        const email = document.getElementById("register-email").value.trim();
-        const password = document.getElementById("register-password").value;
+/* =====================================================
+   GUARDAR NUEVA CONTRASEÑA
+===================================================== */
 
-        if (!name || !email || !password) {
-            alert("Completá todos los campos.");
-            return;
-        }
+async function updatePassword() {
 
-        if (password.length < 6) {
-            alert("La contraseña debe tener al menos 6 caracteres.");
-            return;
-        }
+    const password = document.getElementById("new-password").value;
+    const confirmPassword = document.getElementById("confirm-password").value;
 
-        const { data, error } = await supabaseClient.auth.signUp({
-            email,
-            password,
-            options: {
+    if (!password || !confirmPassword) {
+        alert("Completá ambos campos.");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("La contraseña debe tener al menos 6 caracteres.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        alert("Las contraseñas no coinciden.");
+        return;
+    }
+
+    const { data, error } = await supabaseClient.auth.updateUser({
+        password: password
+    });
+
+    if (error) {
+        alert("No se pudo actualizar la contraseña: " + error.message);
+        return;
+    }
+
+    currentUser = data.user;
+
+    alert("¡Tu contraseña fue actualizada correctamente!");
+
+    closeAuthModal();
+    showLogin();
+
+    document.getElementById("new-password").value = "";
+    document.getElementById("confirm-password").value = "";
+}
+
+// Registrar un usuario nuevo.
+async function registerUser() {
+    const name = document.getElementById("register-name").value.trim();
+    const email = document.getElementById("register-email").value.trim();
+    const password = document.getElementById("register-password").value;
+
+    if (!name || !email || !password) {
+        alert("Completá todos los campos.");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("La contraseña debe tener al menos 6 caracteres.");
+        return;
+    }
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
             data: { full_name: name }
-            }
-        });
-
-        if (error) {
-            alert("No se pudo crear la cuenta: " + error.message);
-            return;
         }
+    });
 
-        if (!data.session) {
-            alert("¡Registro realizado! Revisá tu correo para confirmar la cuenta.");
-        } else {
-            alert("¡Cuenta creada correctamente!");
-        }
-        }
+    if (error) {
+        alert("No se pudo crear la cuenta: " + error.message);
+        return;
+    }
 
-        async function loginUser() {
-        const email = document.getElementById("login-email").value.trim();
-        const password = document.getElementById("login-password").value;
-
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-            email,
-            password
-        });
-
-        if (error) {
-            alert("No se pudo iniciar sesión: " + error.message);
-            return;
-        }
-
-        currentUser = data.user;
+    // Si la confirmación por correo está desactivada, Supabase devuelve sesión.
+    if (data.session?.user) {
+        updateCurrentUser(data.session.user);
         closeAuthModal();
-        alert("¡Bienvenido a Qcosa3D!");
-        }
+        alert("¡Cuenta creada correctamente! Ya podés realizar tu pedido.");
+        return;
+    }
 
-        async function checkUserSession() {
-        const { data, error } = await supabaseClient.auth.getSession();
+    alert("¡Cuenta creada! Revisá tu correo si necesitás confirmar el registro.");
+}
 
-        if (error) {
-            console.error("Error al consultar la sesión:", error.message);
-            return;
-        }
+// Iniciar sesión.
+async function loginUser() {
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value;
 
-        currentUser = data.session?.user ?? null;
-        }
+    if (!email || !password) {
+        alert("Completá tu correo y contraseña.");
+        return;
+    }
 
-        supabaseClient.auth.onAuthStateChange((_event, session) => {
-        currentUser = session?.user ?? null;
-        });
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+    });
 
-        checkUserSession();
+    if (error) {
+        alert("No se pudo iniciar sesión: " + error.message);
+        return;
+    }
 
+    updateCurrentUser(data.user);
+    closeAuthModal();
+    alert("¡Bienvenido a Qcosa3D!");
+}
+
+// Recuperar la sesión existente al cargar la página.
+async function checkUserSession() {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) {
+        console.error("No se pudo recuperar la sesión:", error.message);
+        return;
+    }
+
+    updateCurrentUser(data.session?.user || null);
+}
+
+// Botón MI CUENTA.
+function toggleAccount() {
+    if (!currentUser) {
+        openAuthModal();
+        return;
+    }
+
+    const menu = document.getElementById("accountMenu");
+    const email = document.getElementById("accountEmail");
+
+    email.textContent = currentUser.email || "";
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+// Cerrar sesión.
+async function logoutAccount() {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert("Error al cerrar sesión: " + error.message);
+        return;
+    }
+
+    updateCurrentUser(null);
+    alert("Sesión cerrada correctamente.");
+}
+
+// Mantener sincronizado el usuario al iniciar, ingresar o cerrar sesión.
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+
+    currentUser = session ? session.user : null;
+
+    document.getElementById("accountMenu").style.display = "none";
+
+    // Detectar cuando el usuario vuelve desde el enlace de recuperación
+    if (event === "PASSWORD_RECOVERY") {
+
+        openAuthModal();
+
+        hideAuthForms();
+
+        document.getElementById("updatePasswordForm").style.display = "block";
+    }
+
+});
+
+checkUserSession();
 
 
     /* =====================================================
@@ -6067,6 +6405,8 @@ function previousImage() {
         renderProducts(products.slice(-4).reverse());
 
         updateCart();
+
+
 
 </script>
 
