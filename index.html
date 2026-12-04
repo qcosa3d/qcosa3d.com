@@ -1427,6 +1427,38 @@
         }
     }
 
+    /* Descuento */
+    .discount-section {
+        margin-top: 15px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    .discount-section input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 7px;
+    }
+
+    .discount-section button {
+        padding: 9px 12px;
+        margin: 4px 2px;
+        background: #c62828;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+    }
+
+    .discount-section p {
+        font-size: 14px;
+    }
+
 
 
         </style>
@@ -1571,15 +1603,24 @@
             </div>
 
 
-            <div
+
+        <div class="discount-section">
+            <p>¿Tenés un código de descuento?</p>
+            <input type="text" id="discount-code" placeholder="Ingresá tu código" autocomplete="off">
+            <button type="button" onclick="applyDiscount('discount-code')">Aplicar</button>
+            <button type="button" onclick="removeDiscount()">Quitar descuento</button>
+            <p id="cart-discount-info" aria-live="polite"></p>
+        </div>
+
+        <div
                 class="cart-total"
                 id="cart-total"
             >
                 Total: $0
             </div>
 
-
             <!-- NOMBRE -->
+
 
             <div class="form-group">
 
@@ -1733,13 +1774,20 @@
         </div>
 
 
-        <div
+        <div class="discount-section">
+            <p>¿Tenés un código de descuento?</p>
+            <input type="text" id="mobile-discount-code" placeholder="Ingresá tu código" autocomplete="off">
+            <button type="button" onclick="applyDiscount('mobile-discount-code')">Aplicar</button>
+            <button type="button" onclick="removeDiscount()">Quitar descuento</button>
+            <p id="mobile-cart-discount-info" aria-live="polite"></p>
+        </div>
+
+         <div
             class="cart-total"
             id="mobile-cart-total"
         >
             Total: $0
         </div>
-
 
         <!-- NOMBRE -->
 
@@ -5264,7 +5312,85 @@
 
     let cart = [];
 
+    /* =====================================
+       CÓDIGOS DE DESCUENTO
+    ===================================== */
 
+    const discountCodes = {
+        "PJDGFYBO": 10,
+    };
+
+    let appliedDiscount = 0;
+    let appliedDiscountCode = "";
+
+    /* =====================================
+    APLICAR Y QUITAR DESCUENTOS
+    ===================================== */
+
+    function getCartSubtotal() {
+        return cart.reduce((sum, item) => {
+            const price = Number(item.price) || 0;
+            const quantity = Number(item.quantity) || 0;
+            return sum + price * quantity;
+        }, 0);
+    }
+
+    function formatPrice(amount) {
+        return Math.round(amount).toLocaleString("es-AR");
+    }
+
+    function applyDiscount(inputId) {
+        const input = document.getElementById(inputId);
+        if (!input) {
+            alert("No se encontró el campo del código de descuento.");
+            return;
+        }
+        const code = input.value.trim().toUpperCase();
+        if (!code) {
+            alert("Ingresá un código de descuento.");
+            return;
+        }
+        if (!Object.prototype.hasOwnProperty.call(discountCodes, code)) {
+            alert("El código ingresado no es válido.");
+            return;
+        }
+        appliedDiscountCode = code;
+        appliedDiscount = Number(discountCodes[code]) || 0;
+        ["discount-code", "mobile-discount-code"].forEach(id => {
+            const field = document.getElementById(id);
+            if (field) field.value = code;
+        });
+        updateDiscountDisplay();
+        alert("¡Descuento aplicado correctamente!");
+    }
+
+    function removeDiscount() {
+        appliedDiscount = 0;
+        appliedDiscountCode = "";
+        ["discount-code", "mobile-discount-code"].forEach(id => {
+            const field = document.getElementById(id);
+            if (field) field.value = "";
+        });
+        updateDiscountDisplay();
+    }
+
+    function updateDiscountDisplay() {
+        const subtotal = getCartSubtotal();
+        const discountAmount = subtotal * appliedDiscount / 100;
+        const finalTotal = subtotal - discountAmount;
+        const info = appliedDiscount > 0
+            ? `Descuento (${appliedDiscountCode}, ${appliedDiscount}%): -$${formatPrice(discountAmount)}`
+            : "No hay descuentos aplicados.";
+
+        ["cart-discount-info", "mobile-cart-discount-info"].forEach(id => {
+            const element = document.getElementById(id);
+            if (element) element.textContent = info;
+        });
+        ["cart-total", "mobile-cart-total"].forEach(id => {
+            const element = document.getElementById(id);
+            if (element) element.textContent = `Total: $${formatPrice(finalTotal)}`;
+        });
+    }
     /* =====================================================
        CATEGORÍA SELECCIONADA
     ===================================================== */
@@ -5778,180 +5904,43 @@ function previousImage() {
     ===================================================== */
 
     function updateDesktopCart() {
-
-        const container =
-            document.getElementById("cart-items");
-
-        const totalEl =
-            document.getElementById("cart-total");
-
-
-        if (cart.length === 0) {
-
-            container.innerHTML = `
-                <p style="color:#888; margin-top:10px;">
-                    Tu trineo está vacío.
-                </p>
-            `;
-
-            totalEl.innerText = "Total: $0";
-
+        const container = document.getElementById("cart-items");
+        if (!container) {
+            updateDiscountDisplay();
             return;
         }
-
-
-        let total = 0;
-
-
-        container.innerHTML = cart.map(item => {
-
-            const itemTotal =
-                item.price * item.quantity;
-
-
-            total += itemTotal;
-
-
-            return `
-
-                <div class="cart-item">
-
-                    <div class="cart-info">
-
-                        <div class="cart-name">
-                            ${item.name}
-                        </div>
-
-                    </div>
-
-
-                <div class="quantity-controls">
-
-                    <button
-                        class="delete-btn"
-                        onclick="removeFromCart(${item.id})"
-                        type="button"
-                    >
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
-
-                </div>
-
-
-                    <strong>
-                        $${itemTotal.toLocaleString("es-AR")}
-                    </strong>
-
-                </div>
-
-            `;
-
-        }).join("");
-
-
-        totalEl.innerText =
-            `Total: $${total}`;
-
+        if (cart.length === 0) {
+            container.innerHTML = '<p style="color:#888; margin-top:10px;">Tu trineo está vacío.</p>';
+        } else {
+            container.innerHTML = cart.map(item => {
+                const itemTotal = (Number(item.price) || 0) * (Number(item.quantity) || 0);
+                return `<div class="cart-item"><div class="cart-info"><div class="cart-name">${item.name}</div></div><div class="quantity-controls"><button class="delete-btn" onclick="removeFromCart(${item.id})" type="button" aria-label="Quitar ${item.name}"><i class="fa-solid fa-trash"></i></button></div><strong>$${formatPrice(itemTotal)}</strong></div>`;
+            }).join("");
+        }
+        updateDiscountDisplay();
     }
-
 
     /* =====================================================
        CARRITO CELULAR
     ===================================================== */
 
     function updateMobileCart() {
-
-        const container =
-            document.getElementById("mobile-cart-items");
-
-        const totalEl =
-            document.getElementById("mobile-cart-total");
-
-
-        if (!container || !totalEl) return;
-
-
-        if (cart.length === 0) {
-
-            container.innerHTML = `
-                <p style="color:#888; margin-top:10px;">
-                    Tu trineo está vacío.
-                </p>
-            `;
-
-            totalEl.innerText = "Total: $0";
-
+        const container = document.getElementById("mobile-cart-items");
+        if (!container) {
+            updateDiscountDisplay();
             return;
         }
-
-
-        let total = 0;
-
-
-        container.innerHTML = cart.map(item => {
-
-            const itemTotal =
-                item.price * item.quantity;
-
-
-            total += itemTotal;
-
-
-            return `
-
-                <div class="cart-item">
-
-                    <div class="cart-info">
-
-                        <div class="cart-name">
-                            ${item.name}
-                        </div>
-
-                    </div>
-
-
-                    <div class="quantity-controls">
-
-                        <button
-                            onclick="changeQuantity(${item.id}, -1)"
-                            type="button"
-                        >
-                            −
-                        </button>
-
-                        <strong>
-                            1 unidad
-                        </strong>
-
-                        <button
-                                class="delete-btn"
-                                onclick="removeFromCart(${item.id})"
-                                type="button"
-                            >
-                               <i class="fa-solid fa-trash"></i> 
-                            </button>
-
-                        </div>
-
-                    </div>
-
-
-                    <strong>
-                        $${itemTotal}
-                    </strong>
-
-                </div>
-
-            `;
-
-        }).join("");
-
-
-        totalEl.innerText =
-            `Total: $${total}`;
-
+        if (cart.length === 0) {
+            container.innerHTML = '<p style="color:#888; margin-top:10px;">Tu trineo está vacío.</p>';
+        } else {
+            container.innerHTML = cart.map(item => {
+                const quantity = Number(item.quantity) || 0;
+                const itemTotal = (Number(item.price) || 0) * quantity;
+                return `<div class="cart-item"><div class="cart-info"><div class="cart-name">${item.name}</div></div><div class="quantity-controls"><button onclick="changeQuantity(${item.id}, -1)" type="button" aria-label="Restar una unidad de ${item.name}">−</button><strong>${quantity} ${quantity === 1 ? "unidad" : "unidades"}</strong><button onclick="changeQuantity(${item.id}, 1)" type="button" aria-label="Sumar una unidad de ${item.name}">+</button><button class="delete-btn" onclick="removeFromCart(${item.id})" type="button" aria-label="Quitar ${item.name}"><i class="fa-solid fa-trash"></i></button></div><strong>$${formatPrice(itemTotal)}</strong></div>`;
+            }).join("");
+        }
+        updateDiscountDisplay();
     }
-
 
     /* =====================================================
        ACTUALIZAR TODO EL CARRITO
@@ -6301,112 +6290,85 @@ checkUserSession();
     function sendWhatsApp() {
 
         if (!currentUser) {
-        alert("Para realizar un pedido necesitás iniciar sesión o crear una cuenta.");
-        openAuthModal();
-        return;
+            alert("Para realizar un pedido necesitás iniciar sesión o crear una cuenta.");
+            openAuthModal();
+            return;
         }
 
         if (cart.length === 0) {
-
-            alert(
-                "Por favor agregá al menos un producto al carrito."
-            );
-
+            alert("Por favor agregá al menos un producto al carrito.");
             return;
-
         }
-
 
         let name;
 
-        const mobileModal =
-            document.getElementById(
-                "mobile-cart-modal"
-            );
-
-
-        const mobileIsOpen =
-            mobileModal.style.display === "flex";
-
+        const mobileModal = document.getElementById("mobile-cart-modal");
+        const mobileIsOpen = Boolean(mobileModal && mobileModal.style.display === "flex");
 
         if (mobileIsOpen) {
-
-            name =
-                document
-                    .getElementById(
-                        "mobile-client-name"
-                    )
-                    .value
-                    .trim();
-         
+            name = document
+                .getElementById("mobile-client-name")
+                .value
+                .trim();
         } else {
-
-            name =
-                document
-                    .getElementById(
-                        "client-name"
-                    )
-                    .value
-                    .trim();
-
+            name = document
+                .getElementById("client-name")
+                .value
+                .trim();
         }
-
 
         if (!name) {
-
-            alert(
-                "Por favor completá con tu nombre completo"
-            );
-
+            alert("Por favor completá con tu nombre completo");
             return;
-
         }
 
+        let message = `*NUEVO PEDIDO*\n`;
 
-        let message =
-            `*NUEVO PEDIDO*\n`;
+        message += `\n*Nombre:* ${name}\n`;
 
+        message += `\n*Detalle del Pedido:*\n`;
 
-        message +=
-            `\n*Nombre:* ${name}\n`;
-
-
-        message +=
-            `*Detalle del Pedido:*\n`;
-
-
-        let total = 0;
-
+        let subtotal = 0;
 
         cart.forEach(item => {
 
-            const subtotal =
-                item.price * item.quantity;
+            const itemSubtotal = item.price * item.quantity;
 
+            subtotal += itemSubtotal;
 
-            total += subtotal;
-
-
-            message +=
-                `- ${item.name} x${item.quantity} ($${subtotal})\n`;
+            message += `- ${item.name} x${item.quantity} ($${itemSubtotal})\n`;
 
         });
 
+        // CALCULAR DESCUENTO
 
-        message +=
-            `\n💰 *Total a pagar:* $${total}`;
+        const discountAmount = subtotal * appliedDiscount / 100;
 
+        const total = subtotal - discountAmount;
 
-        const encodedMessage =
-            encodeURIComponent(message);
+        // MOSTRAR PRECIOS EN WHATSAPP
 
+        message += `\n*Subtotal:* $${subtotal.toLocaleString("es-AR")}`;
+
+        if (appliedDiscount > 0) {
+
+            message += `\n*Código de descuento:* ${appliedDiscountCode}`;
+
+            message += `\n*Descuento (${appliedDiscount}%):* -$${discountAmount.toLocaleString("es-AR")}`;
+
+        }
+
+        message += `\n\n💰 *TOTAL A PAGAR:* $${total.toLocaleString("es-AR")}`;
+
+        const encodedMessage = encodeURIComponent(message);
 
         window.open(
-        `https://wa.me/${PHONE_NUMBER}?text=${encodedMessage}`,
-        "_blank"
+            `https://wa.me/${PHONE_NUMBER}?text=${encodedMessage}`,
+            "_blank"
         );
 
     }
+
 
      /* =====================================================
        INICIAR CATÁLOGO
@@ -6471,3 +6433,5 @@ checkUserSession();
 </body>
 
 </html>
+
+
