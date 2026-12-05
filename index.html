@@ -1459,6 +1459,23 @@
         font-size: 14px;
     }
 
+    /*CONTADOR*/
+
+    .offer-countdown {
+        margin: 8px 0 12px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #fff1f2;
+        color: #b91c1c;
+        font-size: 0.9rem;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .offer-countdown strong {
+        font-variant-numeric: tabular-nums;
+    }
+
 
 
         </style>
@@ -5284,6 +5301,8 @@
             name: "EL GRINCH",
             price: 7000,
             originalPrice: 9000,
+            offerBasePrice: 9000,
+            offerEndsAt: "2026-12-06T23:59:00-03:00",
             img: "grinch/grinch.webp",
             category: "Grinch",
             description: "STL articulado del Grinch, 2 versiones + caja de regalo desmontable\n"+
@@ -5467,8 +5486,67 @@
     /* =====================================================
        MOSTRAR PRODUCTOS
     ===================================================== */
+    
+    let currentlyRenderedProducts = products;
+
+    function isTimedOfferActive(product) {
+        return Boolean(product.offerEndsAt && Date.now() < Date.parse(product.offerEndsAt));
+    }
+
+    function timedOfferCountdownMarkup(product) {
+        return isTimedOfferActive(product)
+            ? `<p class="offer-countdown" data-offer-countdown="${product.id}" aria-live="polite"></p>`
+            : "";
+    }
+
+    function updateOfferCountdowns() {
+        let expiredOffer = false;
+        const now = Date.now();
+
+        products.forEach(product => {
+            if (product.offerEndsAt && now >= Date.parse(product.offerEndsAt)) {
+                product.price = Number(product.offerBasePrice) || product.price;
+                delete product.originalPrice;
+                delete product.offerBasePrice;
+                delete product.offerEndsAt;
+                const cartItem = cart.find(item => item.id === product.id);
+                if (cartItem) {
+                    cartItem.price = product.price;
+                    delete cartItem.originalPrice;
+                    delete cartItem.offerBasePrice;
+                    delete cartItem.offerEndsAt;
+                }
+                expiredOffer = true;
+            }
+        });
+
+        if (expiredOffer) {
+            renderProducts(currentlyRenderedProducts);
+            if (currentProduct && !currentProduct.offerEndsAt) {
+                const modalPrice = document.getElementById("modal-price");
+                if (modalPrice) modalPrice.textContent = `$${currentProduct.price.toLocaleString("es-AR")}`;
+            }
+            updateCart();
+        }
+
+        products.forEach(product => {
+            if (!isTimedOfferActive(product)) return;
+            const remaining = Math.max(0, Date.parse(product.offerEndsAt) - now);
+            const days = Math.floor(remaining / 86400000);
+            const hours = Math.floor((remaining % 86400000) / 3600000);
+            const minutes = Math.floor((remaining % 3600000) / 60000);
+            const seconds = Math.floor((remaining % 60000) / 1000);
+            const clock = [hours, minutes, seconds].map(value => String(value).padStart(2, "0")).join(":");
+            const label = days > 0 ? `${days} d ${clock}` : clock;
+            document.querySelectorAll(`[data-offer-countdown="${product.id}"]`).forEach(element => {
+                element.innerHTML = `⏳ Oferta termina en <strong>${label}</strong>`;
+            });
+        });
+    }
 
     function renderProducts(list = products) {
+
+        currentlyRenderedProducts = list;
 
         const container =
             document.getElementById("products-list");
@@ -5514,8 +5592,10 @@
                     <span class="current-price">
                         $${product.price.toLocaleString("es-AR")}
                     </span>
+                    
                 </div>
 
+                ${timedOfferCountdownMarkup(product)}
 
                 </div>
 
@@ -5648,10 +5728,11 @@
     
     const modalPrice = document.getElementById("modal-price");
 
-    modalPrice.innerHTML = product.originalPrice
-        ? `<span class="original-price">$${product.originalPrice.toLocaleString("es-AR")}</span>
-        <span class="current-price">$${product.price.toLocaleString("es-AR")}</span>`
-        : `$${product.price.toLocaleString("es-AR")}`;
+    modalPrice.innerHTML = (product.originalPrice
+    ? `<span class="original-price">$${product.originalPrice.toLocaleString("es-AR")}</span>
+       <span class="current-price">$${product.price.toLocaleString("es-AR")}</span>`
+    : `$${product.price.toLocaleString("es-AR")}`)
+    + timedOfferCountdownMarkup(product);
 
 
 
@@ -6380,6 +6461,10 @@ checkUserSession();
         renderProducts(products.slice(-4).reverse());
 
         updateCart();
+
+        updateOfferCountdowns();
+        setInterval(updateOfferCountdowns, 1000);
+
 
 
 
