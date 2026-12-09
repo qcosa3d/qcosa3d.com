@@ -5301,10 +5301,8 @@
             name: "EL GRINCH",
             price: 7000,
             originalPrice: 9000,
-            offerBasePrice: 9000,
-            offerEndsAt: "2026-12-06T23:59:00-03:00",
             img: "grinch/grinch.webp",
-            category: "Grinch",
+            category: "El Grinch",
             description: "STL articulado del Grinch, 2 versiones + caja de regalo desmontable\n"+
             "Por partes y 3MF",
         },
@@ -5329,15 +5327,25 @@
             originalPrice: 8000,
             offerBasePrice: 8000,
             offerEndsAt: "2026-12-07T22:00:00-03:00",
-            img: "jesus/preventa.webp",
+            img: "jesus/jesus.webp",
             category: "Jesús",
             description: "STL Jesús por partes y articulado\n"+
             "incluye mini y llavero mini para AMS.",
+        },
+
+        {
+            id: 371,
+            name: "CARAMELERA 'EL GRINCH'",
+            price: 8000,
+            img: "grinch/caramelera.webp",
+            category: "El Grinch",
+            description: "STL Caramelera de El Grinch por partes",
         }
 
+        //offerBasePrice: 9000,
+        //offerEndsAt: "2026-12-06T23:59:00-03:00",
 
     ];
-
 
     /* =====================================================
        CARRITO
@@ -5351,6 +5359,7 @@
 
     const discountCodes = {
         "PJDGFYBO": 10,
+        "REGALO50": 50,
     };
 
     let appliedDiscount = 0;
@@ -5372,27 +5381,48 @@
         return Math.round(amount).toLocaleString("es-AR");
     }
 
-    function applyDiscount(inputId) {
+   async function applyDiscount(inputId) {
         const input = document.getElementById(inputId);
+
         if (!input) {
             alert("No se encontró el campo del código de descuento.");
             return;
         }
+
+        if (!currentUser) {
+            alert("Iniciá sesión para usar un código de descuento.");
+            openAuthModal();
+            return;
+        }
+
         const code = input.value.trim().toUpperCase();
+
         if (!code) {
             alert("Ingresá un código de descuento.");
             return;
         }
-        if (!Object.prototype.hasOwnProperty.call(discountCodes, code)) {
-            alert("El código ingresado no es válido.");
+
+        const { data: percentage, error } = await supabaseClient.rpc(
+            "use_discount",
+            {
+                p_code: code,
+                p_consume: false
+            }
+        );
+
+        if (error) {
+            alert(error.message);
             return;
         }
+
         appliedDiscountCode = code;
-        appliedDiscount = Number(discountCodes[code]) || 0;
+        appliedDiscount = Number(percentage);
+
         ["discount-code", "mobile-discount-code"].forEach(id => {
             const field = document.getElementById(id);
             if (field) field.value = code;
         });
+
         updateDiscountDisplay();
         alert("¡Descuento aplicado correctamente!");
     }
@@ -6382,7 +6412,7 @@ checkUserSession();
        ENVIAR WHATSAPP
     ===================================================== */
 
-    function sendWhatsApp() {
+    async function sendWhatsApp() {
 
         if (!currentUser) {
             alert("Para realizar un pedido necesitás iniciar sesión o crear una cuenta.");
@@ -6415,6 +6445,35 @@ checkUserSession();
         if (!name) {
             alert("Por favor completá con tu nombre completo");
             return;
+        }
+
+        let whatsappTab = null;
+
+        if (appliedDiscountCode) {
+            // Abrir la pestaña antes de esperar la respuesta de Supabase.
+            whatsappTab = window.open("about:blank", "_blank");
+
+            if (!whatsappTab) {
+                alert("Permití abrir una pestaña para continuar con WhatsApp.");
+                return;
+            }
+
+            const { data: percentage, error } = await supabaseClient.rpc(
+                "use_discount",
+                {
+                    p_code: appliedDiscountCode,
+                    p_consume: true
+                }
+            );
+
+            if (error) {
+                whatsappTab.close();
+                alert(error.message);
+                return;
+            }
+
+            appliedDiscount = Number(percentage);
+            updateDiscountDisplay();
         }
 
         let message = `*NUEVO PEDIDO*\n`;
@@ -6457,10 +6516,14 @@ checkUserSession();
 
         const encodedMessage = encodeURIComponent(message);
 
-        window.open(
-            `https://wa.me/${PHONE_NUMBER}?text=${encodedMessage}`,
-            "_blank"
-        );
+        const whatsappUrl =
+            `https://wa.me/${PHONE_NUMBER}?text=${encodedMessage}`;
+
+        if (whatsappTab) {
+            whatsappTab.location.href = whatsappUrl;
+        } else {
+            window.open(whatsappUrl, "_blank");
+        }
 
     }
 
